@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>ai_og_lineær_algebra – Introduktion til Python</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Introduktion til Python</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-posts" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Posts</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-posts">    
+        <li>
+    <a class="dropdown-item" href="../posts/post1.html">
+ <span class="dropdown-text">Post 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../posts/post2.html">
+ <span class="dropdown-text">Post 2</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="introduktion" class="level1">
+<h1>Introduktion</h1>
+<p>Vi skal i denne tekst se på en del af matematikken, som udvider vores talbegreb. I stedet for at arbejde med de reelle tal, udvider vi vores forståelse til også at regne med tabeller af tal - de såkaldte matricer.</p>
+<p>Vi starter hårdt ud med at definere hvad en matrix (ental af flertalsformen matricer er), helt uden at bekymre os om, hvorfor det er relevant, interessant eller praktisk anvendeligt. Derefter vil vi se på nogle anvendelser.</p>
+</section>
+<section id="matricer-og-matrixmultiplikation" class="level1">
+<h1>Matricer og matrixmultiplikation</h1>
+<p>En matrix er en samling af tal organiseret i en tabel. Her er to eksempler på matricer:</p>
+<p><span class="math display">\[
+\mathbf L = \begin{bmatrix}   3 &amp; 4 &amp; -1 \\
+                                               2 &amp; -\uppi &amp; 0 \end{bmatrix}
+\quad \text{og} \quad
+\mathbf M = \begin{bmatrix}
+                 2 &amp; 1  \\
+                 \sqrt 2 &amp; 0 \\
+                 \frac 13 &amp; 2 \\
+                 19 &amp; -10000
+            \end{bmatrix}
+\]</span></p>
+<p>Den første, som har symbolet <span class="math inline">\(\mathbf L\)</span> har to rækker og tre søjler, mens den anden, <span class="math inline">\(\mathbf M\)</span>, har fire rækker og to søjler.</p>
+<p>Helt generelt defineres en matrix som et skema med <span class="math inline">\(m\)</span> rækker og <span class="math inline">\(n\)</span> søjler. Det kaldes en <span class="math inline">\(m \times n\)</span> <em>matrix</em> . I hver position af skemaet står der et reelt tal, som kaldes et matrix-element. En matrice betegnes med store bogstaver skrevet med fed. Hvis en matrix hedder <span class="math inline">\(\mathbf A\)</span>, vil det matrixelementet som står i 2. række og i 3. søjle have symbolet <span class="math inline">\(a_{2,3}\)</span>. Med disse symboler kan vi en matrix skrives som</p>
+<p><span class="math display">\[
+\mathbf A =
+\begin{bmatrix}
+    a_{1,1} &amp; a_{1,2} &amp; a_{1,3} &amp; \cdots  &amp;a_{1,n }   \\        
+    a_{2,1} &amp; a_{2,2} &amp; a_{2,3} &amp; \cdots  &amp; a_{2,n }  \\
+    a_{3,1} &amp; a_{3,2} &amp; a_{3,3} &amp; \cdots  &amp; a_{3,n }  \\
+    \cdots  &amp;  \cdots &amp; \cdots  &amp; \ddots  &amp; \cdots    \\
+    a_{m,1} &amp; a_{m,2} &amp; a_{m,3} &amp; \cdots  &amp; a_{m,n }
+\end{bmatrix}
+\]</span> Mængden af reelle tal kaldes <span class="math inline">\(\mathbb R\)</span>, og mængden af matricer med <span class="math inline">\(m\)</span> rækker og <span class="math inline">\(n\)</span> søjler kaldes <span class="math inline">\(\mathbb R^{m \times n}\)</span>. Så hvis <span class="math inline">\(\mathbf A\)</span> er en <span class="math inline">\(m \times n\)</span> matrix, så er <span class="math inline">\(\mathbf A \in \mathbb R^{m \times n}\)</span>. For matricerne ovenfor gælder derfor at <span class="math inline">\(\mathbf L \in \mathbb R^{2\times3}\)</span> og <span class="math inline">\(\mathbf M \in \mathbb R^{4\times2}\)</span>.</p>
+<p>Man kan regne med matricer, næsten på samme måde, som man kan regne med reelle tal. Dog med et par specielle forhold Vi vil her definere tre operationer med matricer (flertals formen af én matrix er matricer): addition, subtraktion og multiplikation.</p>
+<p><strong>Addition:</strong> To matricer med samme dimension (dvs. samme antalrækker og søjler) kan adderes ved at lægge de enkelte matrixelementer sammen: <span class="math display">\[
+\mathbf A + \mathbf B=
+\begin{bmatrix}
+    a_{1,1}+b_{1,1} &amp; a_{1,2}+b_{1,2} &amp; a_{1,3}+b_{1,4} &amp; \cdots  &amp;a_{1,n }+b_{1,n}   \\        
+    a_{2,1}+b_{2,1} &amp; a_{2,2}+b_{2,2} &amp; a_{2,3}+b_{2,4} &amp; \cdots  &amp; a_{2,n } +b_{2,n}  \\
+    a_{3,1}+b_{3,1} &amp; a_{3,2}+b_{3,2} &amp; a_{3,3}+b_{3,4} &amp; \cdots  &amp; a_{3,n } +b_{3,n}  \\
+    \cdots  &amp;  \cdots &amp; \cdots  &amp; \ddots  &amp; \cdots    \\
+    a_{m,1}+b_{m,1} &amp; a_{m,2}+b_{3,2} &amp; a_{m,3}+b_{m,4} &amp; \cdots  &amp; a_{m,n }+b_{m,n}
+\end{bmatrix}
+\]</span> <em>Eksempel:</em> Hvis <span class="math display">\[
+\mathbf  A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix} \quad \text{og} \quad
+\mathbf  B = \begin{bmatrix} 1 &amp; \frac 12 &amp; -2 \\ 0 &amp; 0.1 &amp; 10 \end{bmatrix}
+\]</span> er <span class="math display">\[
+\mathbf  A + \mathbf  B = \begin{bmatrix} 1+1 &amp; 2 + \frac 12 &amp; 3+(-2) \\ 4+0 &amp; 5+0.1 &amp; 6+10 \end{bmatrix} =
+  \begin{bmatrix} 2 &amp;   \frac 52 &amp; 1 \\ 4 &amp; 5.1 &amp; 16 \end{bmatrix}
+\]</span> Det er nemt at overbevise sig om (prøv det!), at for to matricer <span class="math inline">\(\mathbf A, \mathbf B \in \mathbb R^{m\times n}\)</span> gælder det at <span class="math display">\[\mathbf A + \mathbf B = \mathbf B + \mathbf A\]</span>.</p>
+<p><strong>Subtraktion:</strong> Differensen mellem to matricer, <span class="math inline">\(\mathbf A - \mathbf B\)</span>, defineres på samme måde som addition. Blot skal <span class="math inline">\(+\)</span> erstattes med <span class="math inline">\(-\)</span>. Med batricerne <span class="math inline">\(\mathbf  A\)</span> og <span class="math inline">\(\mathbf  B\)</span> i eksemplet ovenfor giver det <span class="math display">\[
+\mathbf  A  - \mathbf  B = \begin{bmatrix} 1-1 &amp; 2 - \frac 12 &amp; 3-(-2) \\ 4-0 &amp; 5-0.1 &amp; 6-10 \end{bmatrix} =
+  \begin{bmatrix} 0 &amp;   \frac 52 &amp; 5 \\ 4 &amp; 4.9 &amp; -4 \end{bmatrix}
+\]</span></p>
+<p><strong>Multiplikation:</strong> Helt så enkelt går det desværre ikke, når man skal definere matrix-multiplikation. For det første er rækkefølgen af de to matricer ikke ligegyldig. Så generelt er er <span class="math inline">\(\mathbf A \cdot \mathbf B\)</span> ikke det samme som <span class="math inline">\(\mathbf B \cdot \mathbf A\)</span> <span class="math display">\[
+\mathbf A \cdot \mathbf B \neq \mathbf A \cdot \mathbf B
+\]</span> For det andet behøver dimensionerne af de to matricer ikke være ens. Men den første matrix skal have lige så mange søjler, som den anden har rækker. Hvis to matricer <span class="math inline">\(\mathbf A \in \mathbb R^{m \times n}\)</span> og <span class="math inline">\(\mathbf B \in \mathbb R^{n \times p}\)</span> er matrixproduktet <span class="math display">\[
+\mathbf C = \mathbf A \cdot \mathbf B
+\]</span> defineret ved at matrixelementet <span class="math inline">\(c_{i,j}\)</span> er givet ved <span class="math display">\[c_{i,j} = a_{i,1} \cdot b_{1,j} + a_{i,2} \cdot b_{2,j} \cdots + a_{i,n} \cdot b_{n,j}\]</span> Dvs. man beregner <span class="math inline">\(c_{i,j}\)</span> ved at tage den <span class="math inline">\(i\)</span>’te række i <span class="math inline">\(\mathbb A\)</span> og den <span class="math inline">\(j\)</span>’te søjle i <span class="math inline">\(\mathbf B\)</span>, multiplicere de elementer som svarer til hinanden og tage summen af dem (ligesom prikproduktet af to vektorer).</p>
+<p><em>Eksempel:</em> to matricer er givet ved <span class="math display">\[
+\mathbf A = \begin{bmatrix}
+1 &amp; 0 &amp; 2 \\
+-1 &amp; 3 &amp; 1 \\
+2 &amp; 2 &amp; 2 \\
+0 &amp; 1 &amp; 0 \\
+4 &amp; -1 &amp; 1
+\end{bmatrix}
+\quad \text{og} \quad
+\mathbf B = \begin{bmatrix}
+1 &amp; 2 &amp; 0 &amp; 1 \\
+-1 &amp; 0 &amp; 3 &amp; 2 \\
+2 &amp; 1 &amp; -1 &amp; 0
+\end{bmatrix}
+\]</span> hvor <span class="math inline">\(\mathbf A \in \mathbb R^{5\times 3}\)</span> og <span class="math inline">\(\mathbf B \in \mathbb R^{3\times 4}\)</span>. Deres matrixprodukt er så <span class="math display">\[
+\mathbf C = \mathbf A \cdot \mathbf B = \begin{bmatrix}
+c_{1,1} &amp; c_{1,2} &amp; c_{1,3} &amp; c_{1,4} \\
+c_{2,1} &amp; c_{2,2} &amp; c_{2,3} &amp; c_{2,4} \\
+c_{3,1} &amp; c_{3,2} &amp; c_{3,3} &amp; c_{3,4} \\
+c_{4,1} &amp; c_{4,2} &amp; c_{4,3} &amp; c_{4,4} \\
+c_{5,1} &amp; c_{5,2} &amp; c_{5,3} &amp; c_{5,4}
+\end{bmatrix}
+= \begin{bmatrix}
+5  &amp; 4  &amp; -2 &amp; 1 \\
+-1 &amp; -1 &amp; 8  &amp; 5 \\
+4  &amp;  6 &amp; 4  &amp; 6 \\
+-1 &amp;  0 &amp; 3  &amp; 2 \\
+7  &amp;  9 &amp; -4 &amp; 2
+\end{bmatrix}
+\]</span> hvor <span class="math inline">\(\mathbf C \in \mathbb R^{5\times 3}\)</span>, og den første række i <span class="math inline">\(\mathbf C\)</span> er beregnet således: <span class="math display">\[
+\begin{aligned}
+c_{1,1} &amp;= 1 \cdot 1 + 0 \cdot (-1) + 2 \cdot 2 = 1 + 0 + 4 = 5  \\
+c_{1,2} &amp;= 1 \cdot 2 + 0 \cdot 0 + 2 \cdot 1 = 2 + 0 + 2 = 4  \\
+c_{1,3} &amp;= 1 \cdot 0 + 0 \cdot 3 + 2 \cdot (-1) = 0 + 0 - 2 = -2  \\  
+c_{1,4} &amp;= 1 \cdot 1 + 0 \cdot 2 + 2 \cdot 0 = 1 + 0 + 0 = 1  
+\end{aligned}
+\]</span> Bemærk at det modsatte produkt <span class="math inline">\(\mathbf B \cdot \mathbf A\)</span> slet ikke kan beregnes (det er ikke defineret) fordi antallet af søjler i <span class="math inline">\(\mathbf B\)</span> ikke svarer til antallet af rækker i <span class="math inline">\(\mathbf A\)</span>. Her er det altså ikke så underligt, at det generelt ikke gælder at <span class="math inline">\(\mathbf A \cdot \mathbf B\)</span> ikke er det samme som <span class="math inline">\(\mathbf B \cdot \mathbf A\)</span>.</p>
+<p>Hvis de to matricer <span class="math inline">\(\mathbf A\)</span> og <span class="math inline">\(\mathbf B\)</span> er <em>kvadratiske</em> (det vil sige, at de har samme antal søjler og rækker) er <span class="math inline">\(m=n\)</span>, og så kan både produkterne <span class="math inline">\(\mathbf A \cdot \mathbf B\)</span> og <span class="math inline">\(\mathbf B \cdot \mathbf A\)</span> beregnes: <span class="math display">\[
+\begin{bmatrix} 1 &amp; 3  &amp; -3 \\
+                2 &amp; -2 &amp; 2 \\
+                1 &amp; 0  &amp; 5
+\end{bmatrix}
+\cdot
+\begin{bmatrix} 1 &amp; 1  &amp; 0 \\
+                0 &amp; -3 &amp; 2 \\
+                2 &amp; 0  &amp; 5
+\end{bmatrix}
+=
+\begin{bmatrix} -5 &amp; 10 &amp; -9 \\
+                6  &amp; -4 &amp; 6 \\
+                11 &amp; 1  &amp; 25
+\end{bmatrix}
+\]</span> mens <span class="math display">\[
+\begin{bmatrix} 1 &amp; 1  &amp; 0 \\
+                0 &amp; -3 &amp; 2 \\
+                2 &amp; 0  &amp; 5
+\end{bmatrix}
+\cdot
+\begin{bmatrix} 1 &amp; 3  &amp; -3 \\
+                2 &amp; -2 &amp; 2 \\
+                1 &amp; 0  &amp; 5
+\end{bmatrix}
+=
+\begin{bmatrix} 3 &amp; 1 &amp; -1 \\
+                8  &amp; -6 &amp; 16 \\
+                7  &amp; 6  &amp; 19
+\end{bmatrix}
+\]</span> Her ses det tydeligt, at i dette tilfælde er <span class="math inline">\(\mathbf A \cdot \mathbf B \neq \mathbf A \cdot \mathbf B\)</span>. Man siger at <span class="math inline">\(\mathbf A\)</span> og <span class="math inline">\(\mathbf B\)</span> <em>ikke kommuterer</em>, fordi de ikke opfylder den kommutative lov om at <span class="math inline">\(AB=BA\)</span>. Der findes dog særlige tilfælde hvor det er tilfælde, hvor den kommutative love ér opfyldt for konkrete tilfælde af <span class="math inline">\(\mathbf A\)</span> og <span class="math inline">\(\mathbf B\)</span>. Når det er tilfældet, siger man at de to matricer <em>kommuterer</em>.</p>
+</section>
+<section id="neurale-netværk" class="level1">
+<h1>Neurale netværk</h1>
+<p>Neurale netværk er matematiske modeller, som grundlaget for moderne AI (kunstig intelligens), herunder sprogmodeller som er den teknologi som ligger bag chatbots som chatGPT, Gemini, copilot og mange andre. Vi skal i det følgende først i afsnit&nbsp;<a href="#sec:valg">3.1</a> se på forholdsvist enkelt eksempel på en matematisk model, som kan beskrive en måde at træffe et valg på baseret på forskellige inputs.</p>
+<p>Derefter ser vi i afsnit&nbsp;<a href="#sec:perceptron">3.2</a> på perceptronen, som er grundelementet i de neurale netværk, og hvordan de matematiske beregninger kan formuleres ved hjælp af matricer. Selv om matricer ikke er nødvendige for at forstå perceptronen, vil det danne grundlag for beskrivelserne i afsnit&nbsp;<a href="#sec:netværk">3.3</a> og <a href="#sec:mnist">3.4</a> om neurale netværk.</p>
+<p>Endelig ser vi i afsnit&nbsp;4 på, hvordan neurale netværk kan bruges i store sprogmodeller. Her kobles de neurale netværk sammen med sandsynlighedsregning. Det kan bruges til at generere tekst ved at forudsige det næste ord i en tekst.</p>
+<section id="en-matematisk-model-af-en-beslutningsproces" class="level2">
+<h2 class="anchored" data-anchor-id="en-matematisk-model-af-en-beslutningsproces">En matematisk model af en beslutningsproces</h2>
+<p>Søren skal til fest og vil gerne købe nyt tøj, så han ser smart ud. Han har kig på en jakke, men den er lidt dyr, så han kan ikke rigtig beslutte sig. Han har dog en mavefornemmelse på forhånd. Derfor spørger han fire personer, der giver forskelligt inputt:</p>
+<ol type="1">
+<li><p>Hans bedste ven, som han deler smag med, siger at den er vildt flot til ham, så det peger i retning af at han skal købe jakken.</p></li>
+<li><p>Hans mor siger, mener den er da meget pæn, men hendes mening tæller ikke så meget</p></li>
+<li><p>Hans far siger, han bare skal købe den. Men han ville sige ja til alt, så hans mening tæller overhovedet ikke.</p></li>
+<li><p>Hans søster siger jakken ikke er så pæn, men hendes tøjsmag er meget forskellig fra Sørens, så det taler faktisk for at købe jakken.</p></li>
+</ol>
+<p>De fire personer giver altså forskellige grad af opbakning, og Søren tillægger deres input forskellig vægt. Når Søren skal træffe sin beslutning er det summen af de forskellige input vægtet med hans tillid til personen, som han bruger til at træffe sin beslutning. Herudover har han som nævnt selv en mavefornemmelse, som også skal tælles med. Hvis der er nok som peger imod at købe jakken, trykker Søren på knappen og køber jakken.</p>
+<p>Det kan vi beskrive matematisk. Vi lader <span class="math inline">\(x_1\)</span> til <span class="math inline">\(x_4\)</span> være de forskellige inputs fra de fra de forskellige personer. Vi kan repræsentere de fire input som tal fra <span class="math inline">\(0\)</span> (som svarer til nej, køb den ikke) til <span class="math inline">\(1\)</span> (som betyder ja, køb den). Den tillid, Søren har til hver person, kalder vi vægtene <span class="math inline">\(w_1\)</span> til <span class="math inline">\(w_4\)</span>. Hvis en vægt er positiv, så tæller det tilsvarende input positivt med, men hvis vægten er negativ så tæller inputtet negativt med. Det kunne f.eks. være søsterens input, som Søren på forhånd regner med at være uenigt i. Et input med vægten nul tæller slet ikke med (det kunne svare til farens mening). Hvis vi skal sætte talværdier på, kunne det f.eks. være</p>
+<p><span class="math display">\[
+\begin{aligned}
+   x_1 &amp;= 1.0\\ x_2 &amp;= 0.8\\  x_3 &amp;= 0.7\\ x_4 &amp;= 0.4\\ w_1 &amp;= 5\\ w_2 &amp;= 1\\ w_3 &amp;= 0  \\ w_4 &amp;= -3  
+\end{aligned}
+\]</span> Endelig kan Sørens mavefornemmelse tælle med som en værdi <span class="math inline">\(b\)</span>. Den kalder vi for <em>bias</em>.</p>
+<p>Nu kan Søren beregne, det som kaldes for den vægtede sum af inputs og plus en bias: <span class="math display">\[z = w_1 ·&nbsp;x_1 + w_2 · x_2 + w_3 · x_3 + w_4·x_1 + b\]</span> Hvis denne talværdi er større end 0, vælger Søren at købe jakken. Det kan vi beskrive med en funktion <span class="math inline">\(\varphi (z):\)</span> <span class="math display">\[
+\varphi(z) = \begin{cases}
+1 &amp; \text{if } z \geq 0 \\
+0 &amp; \text{if } z &lt; 0
+\end{cases}
+\]</span> Funktionen har værdien <span class="math inline">\(1\)</span> hvis <span class="math inline">\(z \geq 0\)</span>. Det svarer til at Sørine vælger at købe jakken. Hvis <span class="math inline">\(z&lt;0\)</span> er funktionsværdien 0, hvilket betyder at Sørine ikke køber jakken. Denne funktion kaldes for <em>aktiveringsfunktionen</em>.</p>
+<p>Sat på spidsen er det selvfølgelig nok lidt voldsomt at bruge denne model på processen med at købe en jakke i praksis. Men princippet med de vægtede inputs, bias og aktiveringsfunktionen kan fungere som en byggeblok til det, som kaldes et neuralt netværk. Det ser vi nærmere på i næste afsnit. Fordelen ved modellen, som vi her har set den er altså ikke, at den er kan bruges i almindelige beslutningsprocesser. En vigtigere og interessant pointe er derimod, at modellen kan udvides. Den kan nemt udvides til at håndtere flere inputs end de fire vi her har brugt. Man tilføjer blot ekstra <span class="math inline">\(x\)</span>-værdier og tilsvarende ekstra vægte i form af <span class="math inline">\(w\)</span>-værdier.</p>
+<p>Men langt vigtigere er det, at modellen kan justeres, hvis man bliver klogere. Altså hvis man lærer noget. Hvis Søren lærer noget, i den forstand, at han finder ud af, at søsteren har skiftet tøjsmag, så vil hendes anbefalinger passe bedre med Sørens smag. Det kan afspejles i modellen ved at ændre værdien af den tilhørende vægt (<span class="math inline">\(w_4\)</span>), så Søren tager mere hensyn til hvad søsteren mener. Vi skal senere se, at det er en grundlæggende egenskab ved neurale netværk, at de kan lære noget ved at justere værdien af vægtene i modellen.</p>
+</section>
+<section id="perceptronen" class="level2">
+<h2 class="anchored" data-anchor-id="perceptronen">Perceptronen</h2>
+<p>Vi skal nu se på vil nu generalisere eksemplet i afsnit&nbsp;<a href="#sec:valg">3.1</a>, hvor Søren skulle beslutte om han skulle købe en jakke eller ej. Det sker i form at en matematisk model, som kaldes en <em>perceptron</em>. Navnet kommer af “a perceiving and recognizing automaton”, der oversat til dansk betyder “en opfattende og genkendende automat”.</p>
+<p>Vi vil nu generalisere modellen om køb af en jakke. I eksemplet spurgte Søren 4 personer, om han skulle købe jakken, og han havde forskellig grad af tillid til deres input. Lad os mere generelt antage, at vi har</p>
+<ul>
+<li><p><span class="math inline">\(n\)</span> inputs som kaldes <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, …, <span class="math inline">\(x_n\)</span></p></li>
+<li><p>og <span class="math inline">\(n\)</span> vægte, <span class="math inline">\(w_1\)</span>, <span class="math inline">\(w_2\)</span>, …, <span class="math inline">\(w_n\)</span></p></li>
+<li><p>samt én bias, <span class="math inline">\(b\)</span></p></li>
+</ul>
+<p>Vi kan nu beregne <span class="math inline">\(z\)</span>, som er summen af bias og den vægtede sum af de <span class="math inline">\(n\)</span> inputs <span class="math display">\[
+z = w_1 · x_1 + w_2 · x_2 +\cdots + w_n · x_n + b
+\]</span> Her har vi altså generaliseret formlen til at der nu kan være <span class="math inline">\(n\)</span> inputs i stedet for 4. Vores næste skridt er at se, at det også kan formuleres ved hjælp af et matrix-produkt. Hvis vi laver en matrix med de <span class="math inline">\(n\)</span>, <span class="math display">\[
+\mathbf W = \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix}
+\]</span> og en matrix med de <span class="math inline">\(n\)</span> inputs, <span class="math display">\[\mathbf{X} =  \begin{bmatrix} x_1 &amp;  x_2 &amp;  \cdots &amp; x_n \end{bmatrix}\]</span> så kan værdien af <span class="math inline">\(z\)</span> skrives som <span class="math display">\[z = \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix} \cdot
+         \begin{bmatrix} x_1 &amp;  x_2 &amp;  \cdots &amp; x_n \end{bmatrix} +b\]</span> eller skrevet endnu kortere <span class="math display">\[z = \mathbf W · \mathbf X +b\]</span></p>
+<p>Som i eksemplet med jakken, bruges værdien <span class="math inline">\(z\)</span> til sidst til at beregne et output ved hjælp af aktiveringsfunktionen <span class="math inline">\(\varphi(z)\)</span>.</p>
+<p>Den model er det der kaldes en perceptron. Den kan illustreres grafisk, som vist på figuren</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/perceptrons-explained.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>En perceptron med tre inputs. Der mangler bias</figcaption>
+</figure>
+</div>
+<p>Det er desværre ret begrænset, hvad en enkelt perceptron kan bruges til i praksis. Hvis den har to inputs, og man kalder dem <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span> kan vi opfatte <span class="math inline">\((x,y)\)</span> som et punkt i et koordinatystem, Ved at justere på værdien af vægtene (<span class="math inline">\(w_1\)</span> og <span class="math inline">\(w_2\)</span>) kan perceptronen lære at skelne mellem forskellige mængder af punkter, hvis de to puntmængder kan adskilles af en ret linje. På figur&nbsp;<a href="#fig:to-punktmængder">3.2</a> svarer de røde punkter til at aktiveringsfunktionen er <span class="math inline">\(0\)</span> mens de blå punkter svarer til at aktiveringsfunktionen er <span class="math inline">\(1\)</span>. De to rette linjer svarer til to forskellige peceptroner (med forskellige værdier af vægtene), som begge kan bruges til at klassificere punkterne.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./media/Perceptron_cant_choose.svg.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>En perceptron kan skelne mellem to punktmængder. De to rette linjer svarer til to forskellige perceptroner.</figcaption>
+</figure>
+</div>
+<p>Opdelingen af en mængde i forskellige undergrupper kaldes en <em>klassifikation</em>, og undergrupperne kaldes <em>klasser</em>. I vores eksempel kan perceptronen have output 0 eller 1, hvilket kan fortolkes, som nej eller ja, rød eller blå, lige eller ulige eller noget helt fjerde.</p>
+<p>For at perceptronen kan lære at skelne mellem de to klasser (punktmængder), skal den <em>trænes</em>. Træningen består i at bruge modellen på en masse eksempler på punkter, og så systematisk ændre på vægtene indtil modellen bliver så god som muligt til at skelne mellem de to klasser. Denne læringsproces kan automatiseres, men det vi kommer ikke nærmere ind på den her. Men selv efter træning kan en enkelt perceptron stadig kun skelne mellem to klasser hvis de kan adskilles af en ret linje. Hvis punktmængdernes form er mere kompliceret, så klasserne ikke kan adskilles af en ret linje, kræver det at man kobler flere perceptroner sammen i et netværk. Det ser vi på i næste afsnit.</p>
+</section>
+<section id="neurale-netværk-1" class="level2">
+<h2 class="anchored" data-anchor-id="neurale-netværk-1">Neurale netværk</h2>
+<p>Som nævnt bliver perceptronen først rigtigt anvendelig, hvis flere perceptroner kobles sammen i et netværk – et såkaldt neuralt netværk. Perceptronerne kobles ofte sammen sådan at de placeres i lag, med flere perceptroner i hvert lag. Outputtet fra perceptronerne i ét lag sendes videre som input til perceptronerne i det næste lag.</p>
+<section id="et-konkret-eksempel" class="level3">
+<h3 class="anchored" data-anchor-id="et-konkret-eksempel">Et konkret eksempel</h3>
+<p>Figur&nbsp;<a href="#fig:to-lag">3.3</a> viser et netværk, som består af flere lag. Først er helt til venstre et lag, som består af fire inputs <span class="math inline">\(x_1, x_2, x_3,x_4\)</span> og en bias, <span class="math inline">\(b\)</span>. Dette lag kaldes for <em>inputlaget</em>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./media/The-basic-structure-of-a-two-layer-neural-network.jpeg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Et neuralt netværk, bestående af to lag.<br>
+Note: bias skal fjernes fra figuren</figcaption>
+</figure>
+</div>
+<p>I midten er der et lag, som består af tre perceptroner, <span class="math inline">\(a_1, a_2, a_3\)</span>. Hver af de fire perceptroner er forbundet med pile til de tre input på perceptronerne. For hver at disse pile er der en vægt, som forbinder ét input med én perceptron. Værdien af disse vægte kaldes <span class="math inline">\(w_{i,j}\)</span>, hvor <span class="math inline">\(w_{3,4}\)</span> fx er vægten af det 2. input til den 3. perceptron.</p>
+<p>Outputtet fra de tre perceptroner fungerer som input til det sidste lag, som her blot består af en enkelt perceptron, og er vist helt til højre. Dette lag kaldes for <em>outputlaget</em>.</p>
+<p>Fordi det andet lag er “skjult” mellem inputlaget og output laget kaldes det et skjult lag. I dette eksempel er der ét skjult lag, men man kan sagtens konstruere neurale netværk med flere skjulte lag.</p>
+<p>Vi vil nu prøve at beskrive, hvad der sker i det andet lag. For hver af de tre perceptroner, kan vi opskrive <span class="math inline">\(z\)</span>-værdien: <span class="math display">\[
+\begin{aligned}
+    z_1 &amp;= w_{1,1}·x_1 + w_{1,2}·x_2 + w_{1,3}·x_3 + w_{1,4}·x_4 + b_1 \\
+    z_2 &amp;= w_{2,1}·x_1 + w_{2,2}·x_2 + w_{2,3}·x_3 + w_{2,4}·x_4+ b_2 \\
+    z_3 &amp;= w_{3,1}·x_1 + w_{3,2}·x_2 + w_{3,3}·x_3 + w_{3,4}·x_4+ b_3
+\end{aligned}
+\]</span> Hvis man ser nærmere på disse tre udtryk, kan man se, at de kan samles i ét matrix-udtryk <span class="math display">\[
+\begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix}  =
+  \begin{bmatrix} w_{1,1} &amp; w_{1,2} &amp; w_{1,3} &amp; w_{1,4}  \\
+                  w_{2,1} &amp; w_{2,2} &amp; w_{2,3} &amp; w_{2,4}\\
+                  w_{3,1} &amp; w_{3,2} &amp; w_{3,2} &amp; w_{3,4}\end{bmatrix} \cdot
+  \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} +
+  \begin{bmatrix} b_1 \\ b_2 \\ b_3 \end{bmatrix}
+\]</span></p>
+<p>Matricen på venstresiden af lighedstegnet består af de tre <span class="math inline">\(z\)</span>-værdier for hver af de tre perceptroner i laget. Denne martrice giver vi navnet <span class="math inline">\(\mathbf Z\)</span>. Den første matrice efter lighedstegnet er <span class="math inline">\(\mathbf W\)</span>, og dens første række indeholder vægtene fra de <span class="math inline">\(4\)</span> inputs til den første perceptron, anden række indeholder vægtene til den anden perceptron og tredje og sidste række indeholder vægtene til den tredje perceptron. Hvis man ser på søjlerne, så indeholder første søjle vægtene til det første input, anden søjle indeholder vægtene til andet input osv.</p>
+<p>Næste matrice er <span class="math inline">\(\mathbf X\)</span>, som består af værdierne af hvert af de fire inputs, og den sidste matrix, som vi kalder <span class="math inline">\(\mathbf B\)</span>, består af bias-værdierne til hver af tre perceptoner i laget.</p>
+<p>Dermed kan beregningen af <span class="math inline">\(z\)</span>-værdierne, samlet i en matrix, skrives som <span class="math display">\[
+\mathbf Z = \mathbf W · \mathbf X + \mathbf b
+\]</span> Når <span class="math inline">\(\mathbf Z\)</span> er beregnet, kan vi beregnet outputtet fra laget og samle dem i en matrix: <span class="math display">\[
+\begin{bmatrix} \varphi(z_1) \\ \varphi(z_2) \\ \varphi(z_3) \end{bmatrix}
+\]</span> Det vil vi skrive som <span class="math display">\[
+\varphi(\mathbf Z) =
+    \varphi \left( \begin{bmatrix} z_1 \\ z_2 \\ z_3 \end{bmatrix} \right) =
+    \begin{bmatrix} \varphi(z_1) \\ \varphi(z_2) \\ \varphi(z_3) \end{bmatrix}
+\]</span></p>
+</section>
+<section id="generalisering-til-flere-lag-ved-hjælp-af-matricer" class="level3">
+<h3 class="anchored" data-anchor-id="generalisering-til-flere-lag-ved-hjælp-af-matricer">Generalisering til flere lag ved hjælp af matricer</h3>
+<p>I afsnit&nbsp;<a href="#sec:konkret">3.3.1</a> nåede vi frem til, at outputtet fra det andet lag, som er laget umiddelbart efter inputlateget, kan beregnes som <span class="math display">\[\varphi(\mathbf Z) \quad \textrm{hvor} \quad \mathbf Z =  \mathbf W · \mathbf X + \mathbf b\]</span> Vi vil nu se på, hvordan det kan generaliseres til en netværk med vilkårligt mange lag. Lad kalde antallet af lag, udover inputlaget for <span class="math inline">\(n\)</span>. Hvert lag har et sæt input, som stammer fra laget før, og leverer et output til det næste lag. Vi vil kalde input til det det første lag for <span class="math inline">\(\mathbf X^{(0)}\)</span>. Vægtene for laget kaldes <span class="math inline">\(\mathbf W^{(1)}\)</span> og biasværdierne <span class="math inline">\(\mathbf B^{(1)}\)</span>. Nu kan matricen med <span class="math inline">\(z\)</span>-værdierne, som vi kalder for <span class="math inline">\(\mathbf Z^{(1)}\)</span> beregnes <span class="math display">\[\mathbf {Z^{(1)}} = \mathbf {W^{(1)}} · \mathbf {X^{(0)}} + \mathbf {b^{(1)}}\]</span> Formlen illustrerer altså, at <span class="math inline">\(z\)</span>-værdierne for det første lag beregnes ud fra input, der stammer fra laget før (det er derfor det har symbolet <span class="math inline">\(\mathbf X^{(0)}\)</span>). Beregningen sker ved hjælp af vægtene og bias der hører til lag 1, (som er udtrykt i matricerne <span class="math inline">\(\mathbf W^{(0)}\)</span> og <span class="math inline">\(\mathbf b^{(0)}\)</span>).</p>
+<p>Output fra laget kan nu beregnes ved bruge aktiveringsfunktionen <span class="math inline">\(\varphi\)</span> på hver af <span class="math inline">\(z\)</span>-værdierne i <span class="math inline">\(\mathbf Z^{(1)}\)</span>. Resultatet af at gøre det er så <span class="math display">\[\varphi\left( \mathbf Z^{(1)} \right)\]</span> Det output bruges så som input til næste lag, hvor vægtmatricen kaldes <span class="math inline">\(\mathbf W^{(2)}\)</span> og bias matricen kaldes <span class="math inline">\(\mathbf B^{(2)}\)</span>. Input til laget er output fra laget før, så <span class="math display">\[\mathbf X^{(1)} = \varphi\left( \mathbf Z^{(0)} \right)\]</span> Vi kan nu beregne <span class="math inline">\(z\)</span>-værdierne fra det andet lag <span class="math display">\[\mathbf {Z^{(2)}} = \mathbf {W^{(2)}} · \mathbf {X^{(2)}} + \mathbf {b^{(2)}}\]</span> og output af det andet lag findes igen ved at bruge aktiveringsfunktionen <span class="math inline">\(\varphi\)</span> på <span class="math inline">\(z\)</span>-værdierne i matricen <span class="math inline">\(\mathbf Z^{(2)}\)</span> <span class="math display">\[\varphi\left( \mathbf Z^{(2)} \right)\]</span> og sådan fortsættes indtil man er kommet igennem alle lag. Processen kan skrives op som en række beregninger for hvert lag:</p>
+<ul>
+<li><p><span class="math display">\[\mathbf {Z^{(1)}} = \mathbf {W^{(1)}} · \mathbf {X^{(0)}} + \mathbf {b^{(1)}}\]</span></p></li>
+<li><p><span class="math display">\[\mathbf {X^{(1)}}=\varphi\left( \mathbf Z^{(1)} \right) \quad \text{og} \quad
+  \mathbf {Z^{(2)}} = \mathbf {W^{(2)}} · \mathbf {X^{(1)}} + \mathbf {b^{(2)}}\]</span></p></li>
+<li><p><span class="math display">\[\mathbf {X^{(2)}}=\varphi\left( \mathbf Z^{(2)} \right) \quad \text{og} \quad
+  \mathbf {Z^{(3)}} = \mathbf {W^{(3)}} · \mathbf {X^{(2)}} + \mathbf {b^{(3)}}\]</span> <span class="math display">\[\vdots\]</span></p></li>
+<li><p><span class="math display">\[\mathbf {X^{(n-1)}}=\varphi\left( \mathbf Z^{(n-1)} \right) \quad \text{og} \quad
+  \mathbf {Z^{(n)}} = \mathbf {W^{(n)}} · \mathbf {X^{(n-1)}} + \mathbf {b^{(n)}}\]</span></p></li>
+</ul>
+<p>Faktisk kan processen formuleres endnu kortere: for <span class="math inline">\(i&gt;0\)</span> kan output af det <span class="math inline">\(i\)</span>’te lag beregnes som <span class="math display">\[
+\mathbf {X^{(i-1)}}=\varphi\left( \mathbf Z^{(i-1)} \right) \quad \text{og} \quad
+  \mathbf {Z^{(i)}} = \mathbf {W^{(i)}} · \mathbf {X^{(i-1)}} + \mathbf {b^{(i)}}
+\]</span></p>
+</section>
+</section>
+<section id="et-konkret-eksempel-på-et-større-neuralt-netværk" class="level2">
+<h2 class="anchored" data-anchor-id="et-konkret-eksempel-på-et-større-neuralt-netværk">Et konkret eksempel på et større neuralt netværk</h2>
+<p>I afsnit&nbsp;<a href="#sec:konkret">3.3.1</a> og <a href="#sec:generaliseret">3.3.2</a>, så vi hvordan beregningerne omkring et neuralt netværk kan beskrives ved hjælp af matrix-multiplikation. Beskrivelsen var helt generel og uden overvejelser omkring, hvad det kan bruges til, og hvorfor matrix-multiplikation er smart at bruge. Det ser vi nu lidt nærmere på.</p>
+<p>Lad os tage det sidste først, for det er ret nemt at svare på. Computere programmeres i et programmerings-sprog, som er en særlig måde at skrive tekstinstrukser på, så de kan omsættes til beregninger i en computer. Og beregninger er i bund og grund det eneste en computer kan. Alt i en computer, hvad enten det er tekst, lyd, billeder, eller selve programmene (apps), består kun af tal. Det er der som sådan ikke noget nyt i. Men med moderne computer programmerings-sprog, er det blevet meget nemt at skrive programmer, hvor beregninger beskrives ved hjælp af matricer. Derudover er nye computere blevet meget hurtige, og ofte udstyret med grafik-kort eller anden hardware, som faktisk er specialiseret i netop at udføre mange og store beregninger med matricer på kort tid.</p>
+<p>Det andet spørgsmål om, hvorfor det er smart, vil vi se på ved hjælp af et andet spørgsmål: når computere i dag kan genkende tekst (bogstaver og tal) på billeder, men hvordan gør de det, når beregninger med tal er alt hvad de kan. Der er jo ikke nogen færdig matematisk formel for at finde et bogstav på et billede. Det er det, dette afsnit handler om.</p>
+<p>Vi vil se på et lidt forenklet system. De billeder, vi betragter, er som alle digitale billeder opbygget af <em>pixels</em>. Altså prikker, som kan have forskellig farve. På billeder fra et digitalkamera eller en telefon er der mange millioner pixels, men vi vil her se på et forenklet system, hvor hvert billede blot består af <span class="math inline">\(28·28=784\)</span> pixels. Hver af disse pixels kan have en farve, som en gråtone. Det kan vi repræsentere som et tal mellem 0 og 1, hvor 0 svarer til hvid og 1 til sort.</p>
+<p>Idéen er nu at konstruere et neuralt netværk, som kan undersøge hvilket tal, der er skrevet med hånden på et billede. Figur&nbsp;<a href="#fig:MNIST-data">3.4</a> viser en række eksempler på, hvor forskelligt det kan se ud.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./media/MNIST-data-2142677494.jpg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption><span class="math inline">\(28\times 28\)</span> pixel billeder med håndskrevne tal</figcaption>
+</figure>
+</div>
+<p>Input til netværket skal være pixel-værdien (0 til 1) for hver af de 784 pixels. Det er altså 784 inputværdier, <span class="math inline">\(x_1\)</span> til <span class="math inline">\(x_{784}\)</span>. Der skal være 10 output af netværket. Ét for hvert ciffer fra 0 til 9. Værdien af output nr. 1 skal være 0, hvis billedet ikke viser et nul og 1, hvis billedet viser et nul. Tilsvarende skal værdien af output nr. 2 være 0, hvis billedet ikke viser et et-tal, og 1 hvis billedet viser et et-tal osv., så der for hvert ciffer et et output som er 1 hvis billedet forestiller det ciffer, og ellers er 0.</p>
+<p>Imellem input og outputlaget vil vi placere et enkelt skjult lag, som vist på figur&nbsp;<a href="#fig:MNIST">3.5</a>. Antallet af perceptroner i det skjulte lag, kan man vælge, men vi vil her gå ud fra at der er 128 perceptroner i det andet lag. Det betyder, at der for hver af de 128 perceptroner er 784 vægte. Det betyder at matricen <span class="math inline">\(\mathbf W^{(1)}\)</span> er en <span class="math inline">\(784\times 128\)</span> matrix, og at der i den er <span class="math inline">\(784·128=100\,352\)</span> forskellige talværdier. Herudover er der for hver perceptron en bias, altså 128 biasværdier i <span class="math inline">\(\mathbf B^{(1)}\)</span>, så der ialt er <span class="math inline">\(100\,352+128=100\,480\)</span> talværdier at holde styr på i det første lag.</p>
+<p>I andet lag er der 128 inputs og 10 perceptroner, hver med én bias. Der er derfor <span class="math inline">\(128·10+10=1290\)</span> talværdier knyttet til det andet lag.</p>
+<p>Samlet set kræver det altså <span class="math inline">\(100\,480+1290=101\,770\)</span> forskellige talværdier at beskrive beregningerne i det neurale netværk.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/mnist_2layers.png" class="img-fluid figure-img" data-widht="80%"></p>
+<figcaption>Et neuralt netværk, som kan genkende tal på billeder. Ikke alle perceptroner i det skjulte lag er vist.</figcaption>
+</figure>
+</div>
+<p>Det er ved at justere værdien af hver enkelt af de <span class="math inline">\(101\,770\)</span> forskellige talværdier, at man kan lære det neurale netværk at kende forskel på de forskellige cifre i billederne. Måden det sker på, er ved gradvist at justere værdien af de enkelte vægte og bias, så netværket fungerer bedre. Den proces kan forekomme fuldstændig uoverkommelig, og den kan da også kun lade sig gøre, fordi den kan automatiseres. Det gør den ved at træne modellen på en lang række billeder, hvor man I forvejen ved hvilket ciffer billedet indeholder. I grove træk er processen sådan:</p>
+<ul>
+<li><p>Først vælges helt tilfældige små værdier af alle vægte og bias.</p></li>
+<li><p>Herefter præsenteres netværket for en lang række billeder – altså forskellige kombinationer af de 784 input. Hvis netværket ikke svarer korrekt, justerer man vægtene og bias efter en algoritme, som kaldes <em>back propagation</em>. Vi vil ikke her komme ind på de nærmere detaljer i denne proces, men det går kort sagt ud på, at man definerer en funktion, som kaldes <em>fejfunktionen</em>, som sammenligner netværkets svar med det korrekte svar.</p>
+<p>Målet er at minimere værdien af fejlfunktionen ved at ændre værdien af vægtene. Ud fra fejlfunktionen bestemmes det, hvor stor betydning værdien af hver vægt har haft for beregningen. Hertil bruges bl.a differential-regning. Derefter justeres værdien af hver enkelt vægt en smule i den retning, der skal til for at få netværket til at svare mere korrekt, og altså give en lavere værdi af fejlfunktionen.</p></li>
+<li><p>Nu præsenteres netværket for nye billeder og nye værdier af vægtene beregnes. Da der ikke er uendeligt mange eksempler til rådighed, vil man bruge samme de samme eksempler mange gange, evt. i mindre bundter. Hver trænings-runde kaldes en <em>epoke</em>. Efter hver epoke, er netværket blevet trænet til at give et (forhåbentligt) lidt mere korrekt svar.</p></li>
+<li><p>Denne proces gentages mange gange (mange tusindevis af gange), og man vil her ofte kunne se, at netværket efterhånden bliver bedre og bedre til at klassificere de enkelte billeder. Dette tester man ved at præsentere netværket på billeder, som det ikke er blevet trænet på. Det er en vigtig pointe, for hvis man ikke gør det, kan man risikere at netværket bliver rigtig godt til at klassificere netop de billeder, det er trænet på, men ikke er særligt effektivt til billeder det ikke er trænet på. Det kalder man for <em>overfitting</em>.</p></li>
+<li><p>På et tidspunkt (efter et vist antal epoker) vil man opdage, at netværket nu ikke længere bliver bedre til at klassificere (eller måske endda bliver dårligere), og man vil derfor afbryde træningen, når den ikke længere fører til forbedring.</p></li>
+</ul>
+<p>Det eksempel, som vi har set på, er en slags standard test for, hvor gode forskellige måder at opbygge og træne et netværk til billedgenkendelse på er. Det kaldes MNIST-datasættet (Modified National Institute of Standards and Technology). Med det netværk og den metode, der her er skitseret, kan man nå op på omkring 97%-98% korrekt genkendelse af billederne i datasættet. Bemærk at nogle af billederne også kan volde vanskeligheder, hvis det er et menneske som klassificerer billederne. Hvis man vil nå højere korrekthedsprocenter, skal man bruge mere avancerede neurale netværk.</p>
+<p>Man kan også bygge netværk med flere perceptroner i det skjulte lag, eller med flere skjulte lag, men ud over at det giver langt flere vægte og bias at justere, giver det også det problem, at det lettere fører til overfitting til datasættet, og dermed en dårligere evne for netværket til at generalisere. Hvilken opbygning (arkitektur) af netværket, der er egnet til en konkret opgave, er i høj grad en erfaringssag. Så selv om man i princippet kan udvikle velfungerende netværk med simple metoder, kræver det i praksis både erfaring, kraftige computere og adgang til store og velegnede datasæt med træningsmateriale. Netop det er en grundliggende problemstilling ved udviklingen af de store sprogmodeller (LLM’s) som er grundlaget for chatbots som ChatGPT, Gemini, Copilot, Mistral m.fl. Dem ser vi lidt nærmere på i næste afsnit.</p>
+</section>
+</section>
+<section id="sprogmodeller-som-neurale-netværk-og-sandsynligheder" class="level1">
+<h1>Sprogmodeller som neurale netværk og sandsynligheder</h1>
+<p>Sat helt på spidsen, så er en sprogmodel en matematisk model, som ud fra en del af en tekst, giver et bud på det næste ord i teksten. Hvis man siger “salt og …”, vil de fleste nok gætte på at peber er det næste ord, fordi de to ord ofte står ved siden hinanden i “salt og peber”. Ligesom det er et godt bud at “Rip, Rap og …” så er et godt bud på næste ord “Rup”. Det ved vi, fordi vi har hørt og læst en masse sprog, som gør at vi <em>statistisk</em> ved at “peber” og “Rup” er de mest sandsynlige næste ord. Det kunne være noget andet, men det mest sandsynlige er netop de to ord.</p>
+<p>En sprogmodel er et neuralt netværk, der tager en tekststykke som input, og ud fra dette input genererer en liste med forskellige bud på, hvad det næste ord kan være, og hvad sandsynligheden er for at netop disse ord på listen er det næste ord. For eksempel kunne man tage teksten “The best thing about AI is its ability to” som input. En sprogmodel kan fx leve denne liste som svar:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ord</th>
+<th style="text-align: left;">Sandsynlighed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">learn</td>
+<td style="text-align: left;">4,5 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">predict</td>
+<td style="text-align: left;">3,5 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">make</td>
+<td style="text-align: left;">3,2 %.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">understand</td>
+<td style="text-align: left;">3,1 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">do</td>
+<td style="text-align: left;">2,9 %</td>
+</tr>
+</tbody>
+</table>
+<p>Der vil være mange flere ord på listen, for alle ord kan i teorien optræde som det næste ord. Det kan man også se at, at summen af sandsynlighederne ikke er 100 %. Så dette er bare de fem mest sandsynlige ord. Når sprogmodellen har lavet listen, vælges et af de mest sandsynlige næste ord ud fra hvor sandsynlige ordene er. Og ordet tilføjes så til teksten, der så fx kan blive til “The best thing about AI is ist ability to predict”. Og denne tekst bruges så som en nyt input til det neurale netværk, som så generer nye bud på det næste sandsynlige ord. Og blandt disse vælges nu endnu et ord som føjes til teksten osv. osv. På den måde bygges teksten op, ord for ord ud fra hvad der ifølge modellen er det mest sandsynlige næste ord.</p>
+<p>Når man skriver en prompt til en chatbot, et det jo en tekst. Og chatbottens svar til dig, er netop det, som kommer ud af netværket, når det forudsiger næste ord. Det første ord i svaret er det, som netværket forudser som det næste ord, efter at have bearbejdet teksten i din prompt. Derefter tilføjes første ord i svaret til input, som så genererer det næste ord osv. osv.</p>
+<p>Det er det! Det er hvad en sprogmodel gør. Det neurale netværk, som gør, det er meget stort og mere kompliceret end dem, som vi har set på. Men det hele kan stadig koges ned til beregninger ved hjælp af matricer. Og træning af netværket, som justerer på tallene (vægtene og bias) i disse matricer. Hvordan det foregår i praksis, ser vi lidt nærmere på i de følgende afsnit.</p>
+<section id="ord-som-tal" class="level2">
+<h2 class="anchored" data-anchor-id="ord-som-tal">Ord som tal</h2>
+<p>Som tidligere nævnt, så er alt, hvad en computer kan, at lave beregninger på tal. Ordet “computer” betyder netop “beregner”. Vi har derfor brug for at forstå, hvordan ord kan forstås som tal. Oversættelsen fra tekst til tal sker på flere planer. Den første oversættelse sker når tegn og bogstaver omdannes til tal. Alle tegn, som bogstaver, tal, kommaer, mellemrum med mere har en talværdi, som kaldes unicode. Når man trykker på tastaturet på en computer, bliver trykket omdannet til en talværdi, der svarer til det tegn man har trykket på. Således bliver tekststykket “Dette er en sætning” omdannet til en liste af tal [ , 68 &nbsp; 101 &nbsp; 116 &nbsp;116 &nbsp;101 &nbsp;32 &nbsp;101 &nbsp;114 &nbsp;32 &nbsp;101 &nbsp;110 &nbsp;32 &nbsp;115 &nbsp;230 &nbsp;116 &nbsp;110 &nbsp;105 &nbsp;110 &nbsp;103,] hvor 68 svarer til “D”, 101 til “e” osv.</p>
+<p>Alle tekster, al lyd, alle billeder og videoer er på tilsvarende måde gemt som rækker af tal i computeren. Instrukserne til computeren (det som kaldes et program) er også gemt som en lang række tal. Hvert tal betyder en bestemt operation, som fx at lægge to tal sammen, sammenligne to tal, eller at hoppe et andet sted hen i programmet hvis det ene tal er større end det andet.</p>
+<p>Men denne måde at gemme tekster på, som talværdier for de enkelte bogstaver er ikke den smarteste måde at repræsentere ord på, når man vil bruge dem i neurale netværk til store sprogmodeller. I stedet bruges en model, hvor hvert ord skal opfattes som en prik på et kort. Ord, som ligger tæt på hinanden i betydning ligger tæt på hinanden på kortet, som illustreret på figur&nbsp;<a href="#fig:word_embeddings">4.1</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/word_embeddings.jpg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Ord som punkter på et kort</figcaption>
+</figure>
+</div>
+<p>De to ord “matematik” og “statistik” betyder ikke det samme, men de relaterer sig til hinanden. “løve” og “tiger” er begge dyr. Derfor ligger de i nærheden af hinanden.</p>
+<p>Punternes placering på kortet kan beskrives hvis man indlægger et koordinatsystem. Så vil hvert punkt have en <span class="math inline">\(x\)</span>-koordinat og en <span class="math inline">\(y\)</span>-koordinat. Dem kan man skrive op som en <span class="math inline">\(2\times 1\)</span> matrix: <span class="math display">\[\begin{bmatrix} x \\ y \end{bmatrix}\]</span> Det er altså en matrix som kun består af én søjle, vektorer. De bl.a. kan bruges til at beskrive og lave beregninger på geometriske figurer. Man markerer ofte at et symbol repræsenterer en vektor, ved at sætte en pil over symbolet. På figur&nbsp;<a href="#fig:word_embeddings">4.1</a> kunne ordet “statistik” derfor fx skrives som <span class="math display">\[\overrightarrow S = \begin{bmatrix} 8 \\ 9 \end{bmatrix}\]</span> mens “matematik” kunne skrives som <span class="math display">\[\overrightarrow M = \begin{bmatrix} 7 \\ 11 \end{bmatrix}\]</span> Fordi vektorer faktisk er matricer, kan man lægge dem sammen og trække dem fra hinanden, og resultatet kan fortolkes grafisk, som vist på figur&nbsp;<a href="#fig:vektoradd">4.2</a>, der viser summen af to vektorer.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/vektoradd.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Addition af vektorer</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/vektordiff.png" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Subtraktion af vektorer</figcaption>
+</figure>
+</div>
+<p>Når to vektorer ligger tæt på hinanden er deres differensvektor kort i forhold til de to oprindelige vektorer. Det svarer til at vinklen mellem de to vektorer er meget lille. Det skal vi set et eksempel på betydningen af senere.</p>
+<p>Eksemplet med ordene “matematik”, “statistik” osv. er meget forenklet. Først og fremmest fordi det bruger to dimensioner (2D), altså vektorer med to koordinater. I praksis bruger man vektorer med <em>mange</em> flere koordinater, som svarer til højere dimensioner. I chatbots som ChatGPT, Gemini, Copilot osv. er hvert ord repræsenteret af en vektor med flere tusinde koordinater. Det er nødvendigt for at fange alle de mange nuancer betydningen af et ord har. Med to dimensioner , som svarer til retningerne op/ned og højre/venstre, kan koordinaterne fx beskrive hvor meget “dyre-agtigt” et ord er, eller hvor “matematisk” det er. Men man har brug for mange flere retninger (som kan forstås som nuancer af betydning), end de to vi så ovenfor. Rekorden er så vidt vides (i september 2025) ChatGPT version 4, som i den største model brugte <span class="math inline">\(16\,000\)</span> dimensioner. Dvs. at alle ord er beskrevet med <span class="math inline">\(16\,000\)</span> tal-værdier. Og det er de talværdier, som bruges som input til det neurale netværk, når det næste ord skal forudsiges. Jo længer en tekst man arbejder med, jo flere tal fordi hvert ord altså bidrager med <span class="math inline">\(16\,000\)</span> talværdier. Med en kort prompt på 10 ord bliver det til <span class="math inline">\(160\,000\)</span> talværdier. Derfor er de neurale netværk, som bruges til sprogmodeller, gigantisk store. ChatGPT 5 anslås (i 2025) at have 1,5 billioner vægte, som alle er blevet justeret gennem træning af netværket, som vi så på i afsnit&nbsp;<a href="#sec:mnist">3.4</a>. Og hvis du er i tvivl, så er en billion <span class="math inline">\(= 10^{12}\)</span>, så antallet af vægte er <span class="math display">\[1\,500\,000\,000\,000\]</span> eller 1,5 tusinde milliarder, som også er 1,5 millioner millioner. At køre modeller af den størelse, kræver helt specielle og kraftige computere.</p>
+<p>Men hvordan finder man ud af, hvilke vektor-koordinater et ord skal have? Koordianaterne er ikke frit opfundet, som de var i eksemplet med “matematik” og “statistik” - de er fundet ved at træne et neuralt netværk på store mængder tekst. Netværket kunne i princippet være en udvidet udgave at det vi så i afsnit&nbsp;<a href="#sec:mnist">3.4</a>: et netværk med et enkelt skjult lag, men med mange flere inputs, og lige så mange output som der er dimensioner i de vektorer, man arbejder med. Netværkets opgave er at forudsige det næste ord i en tekst, i form af talværdier på netværkets outputs. Det svarer så til en vektor, som repræsenterer det næste ord. Hvis forudsigelsen er forkert justeres vægtene under træningen.</p>
+<p>Her er et stærkt forenklet eksempel. Forestil dig, at vi har et træningsmateriale, der består af følgende seks sætninger:</p>
+<ul>
+<li><p>katten sidder på måtten</p></li>
+<li><p>hunden ligger på gulvet</p></li>
+<li><p>fuglen flyver over huset</p></li>
+<li><p>katten jager mus</p></li>
+<li><p>hunden gøer af katten</p></li>
+<li><p>musen løber ind i huset</p></li>
+</ul>
+<p>Først laves en ordbog. Dvs. en liste over alle de ord, som optræder i data materialet. Nu løbes træningsmaterialet (sætningerne) igennem, og for hvert ord laves et ordpar af de ord, som står ved siden af ordet. For ordet “ligger” vil der være to par: [“ligger”, “hunden”] og [“ligger”, “på”]. Disse ordpar er træningsmaterialet for det neurale netværk. Det neurale netværk skal prøve at forudsige sandsynligheden for hvad nabo-ordene er. Dvs. hvis input til netværket er “ligger” skal der gerne være høj sandsynlighed at ordene “hunden” og “på”, men meget lav sandsynlighed for de øvrige ord.</p>
+<p>En overraskende ting:</p>
+<p><span class="math display">\[\overrightarrow{konge}-\overrightarrow{mand}+\overrightarrow{kvinde}=\overrightarrow{dronning}\]</span></p>
+</section>
+</section>
+<section id="mere-om-matricer" class="level1">
+<h1>mere om matricer</h1>
+<section id="ligningssystemer" class="level2">
+<h2 class="anchored" data-anchor-id="ligningssystemer">Ligningssystemer</h2>
+<section id="formulering-af-problemet" class="level3">
+<h3 class="anchored" data-anchor-id="formulering-af-problemet">Formulering af problemet</h3>
+<p>Vi skal nu set på en anvendelse af matrix-multiplikation, hvor man opskriver et system af lineære ligninger ved hjælp af matricer. Først vil vi lægge mærke til, at en 2D vektor <span class="math inline">\(\vec v = \begin{pmatrix} x \\y \end{pmatrix}\)</span> kan opfattes som en <span class="math inline">\(2 \times 1\)</span> matrix: <span class="math display">\[
+\mathbf v = \begin{bmatrix} x \\ y \end{bmatrix}
+\]</span> Med det i baghovedet vil vi se på ligningssystemet <span class="math display">\[
+\begin{aligned}
+2x + y &amp;= 5 \\
+x - y &amp;= 1
+\end{aligned}
+\]</span> Det kan vi opskrive som en matrix-ligning <span class="math display">\[
+\mathbf A \cdot \mathbf v = \mathbf b
+\]</span> hvor <span class="math display">\[
+\mathbf A = \begin{bmatrix} 2 &amp; 1 \\1 &amp; -1\end{bmatrix} \quad , \quad \mathbf {v}=\begin{bmatrix} x \\y \end{bmatrix} \quad \text{og} \quad \mathbf b = \begin{bmatrix} 5 \\1 \end{bmatrix}
+\]</span> så <span class="math display">\[
+\begin{bmatrix} 2 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} \cdot \begin{bmatrix} x \\y \end{bmatrix} = \begin{bmatrix} 5 \\1 \end{bmatrix}
+\]</span> ganges de to matricer på venstresiden sammen giver det <span class="math display">\[
+\begin{bmatrix} 2x + y \\x -y \end{bmatrix} = \begin{bmatrix} 5 \\1 \end{bmatrix}
+\]</span> som netop svarer til ligningssystemet skrevet som en vektorligning. Alle lineære ligningssystemer med <span class="math inline">\(n\)</span> ligninger med <span class="math inline">\(n\)</span> ubekendte kan skrives på denne måder. Hvis <span class="math inline">\(n&gt;3\)</span> skriver man ofte vektoren <span class="math inline">\(\mathbf v\)</span> som <span class="math display">\[\mathbf v = \begin{bmatrix} x_1\\ x_2 \\ \vdots \\ x_n \end{bmatrix}\]</span> som Indtil videre har vi ikke opnået andet end at omskrive ligningssystemet til matrixform. Men det hjælper os ikke til at løse ligningssystemet. For at løse ligningssystemet skal vi først lære et par andre begreber at kende.</p>
+</section>
+<section id="løsning-af-ligningssystemet" class="level3">
+<h3 class="anchored" data-anchor-id="løsning-af-ligningssystemet">Løsning af ligningssystemet</h3>
+<p>Først er der en special matrix: enhedsmatricen <span class="math inline">\(\mathbf I\)</span>, som er en kvadratisk matrix <span class="math inline">\(\mathbf I \in \mathbb R^{n\times n}\)</span>. Den har den specielle egenskab, at hvis man ganger den på en anden matrix, sker der ingenting (forstået således at det fungerer på samme måde som at gange et reelt tal med <span class="math inline">\(1\)</span>): <span class="math display">\[
+\mathbf I \cdot \mathbf A = \mathbf A \quad \text{eller} \quad \mathbf A \cdot \mathbf I = \mathbf A
+\]</span> Her kan man i øvrigt at at det må gælde at <span class="math inline">\(\mathbf I \cdot \mathbf A =\mathbf A \cdot \mathbf I\)</span> så de to matricer kommuterer.</p>
+<p>Enhedsmatricen kan skrives som <span class="math display">\[
+\mathbf I =
+    \begin{bmatrix}
+        1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0  \\
+        1 &amp; 1 &amp; 0 &amp; \cdots &amp; 0  \\
+        0 &amp; 0 &amp; 1 &amp; \cdots &amp; 0  \\
+        \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots\\
+        0 &amp; 0 &amp; 0 &amp;\cdots &amp; 1
+    \end{bmatrix}
+\]</span> Alle elementer på diagonalen fra øverste venstre til nedereste hjørne er lig <span class="math inline">\(1\)</span> og alle andre elementer er lig <span class="math inline">\(0\)</span>. Man siger derfor, at <span class="math inline">\(\mathbf I\)</span> er en <em>diagonalmatrix</em>.</p>
+<p>I to dimensioner er <span class="math inline">\(\mathbf I =\left[ \begin{smallmatrix}1 &amp; 0 \\ 0 &amp; 1 \end{smallmatrix} \right]\)</span> og i tre er <span class="math inline">\(\mathbf I =\left[ \begin{smallmatrix}1 &amp; 0 &amp; 0\\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp;1\end{smallmatrix} \right]\)</span> osv.</p>
+<p>Med hjælp af enhedsmatricen kan vi definere en særligt matrix: <em>den inverse matrix</em> <span class="math inline">\(\mathbf A^{-1}\)</span> til den kvadratiske matrix <span class="math inline">\(\mathbf A\)</span>. Det er ikke alle matricer <span class="math inline">\(\mathbf A\)</span> som har en invers matrix (vi skal se på betingelsen for at den har en nedenfor). Men <em>hvis</em> den eksisterer så gælder det at <span class="math display">\[\mathbf A^{-1} \cdot \mathbf A = \mathbf I\]</span> samtidig gælder det også at <span class="math display">\[\mathbf A \cdot \mathbf A^{-1} = \mathbf I\]</span> Vi vil ikke her komme nærmere ind på hvordan man bestemmer den inverse matrix. Vi skal dog lidt senere se, hvordan det gøres for <span class="math inline">\(2 \times 2\)</span> matricer. For store matricer er den en regnetung opgave, men den kan automatiseres og derfor ekstremt velegnet til brug i computerberegninger. Men lad os antage at vi kender den inverse matrix. Dermed kan vores ligningssystem fra før <span class="math display">\[
+\mathbf A \cdot \mathbf x = \mathbf b
+\]</span> Hvis man nu ganger fra venstre med <span class="math inline">\(\mathbf A^{-1}\)</span> får man <span class="math display">\[
+\mathbf A^{-1} \cdot \mathbf A \cdot \mathbf x
+    = \mathbf A^{-1} \cdot \mathbf b
+\]</span> Men da <span class="math inline">\(\mathbf A \cdot \mathbf A^{-1} = \mathbf I\)</span> giver det <span class="math display">\[
+\mathbf I \cdot \mathbf x = \mathbf A^{-1} \cdot \mathbf b
+\]</span> og med <span class="math inline">\(\mathbf I \cdot \mathbf x = \mathbf x\)</span> ender vi med at have løsningen til ligningssystemet <span class="math display">\[
+\mathbf x = \mathbf A^{-1} \cdot \mathbf b
+\]</span> Hvis vi vender tilbage til vores ligningssystem fra tidligere: <span class="math display">\[
+\begin{bmatrix} 2 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} \cdot \begin{bmatrix} x \\y \end{bmatrix} = \begin{bmatrix} 5 \\1 \end{bmatrix}
+\]</span> har vi altså <span class="math inline">\(\mathbf A=  \left[ \begin{smallmatrix} 2 &amp; 1 \\ 1 &amp; -1 \end{smallmatrix} \right]\)</span>, som har den inverse matrix <span class="math display">\[\mathbf A^{-1} = \begin{bmatrix} \frac 1 3 &amp; \frac 1 3 \\ \frac 1 3 &amp;  -\frac 23 \end{bmatrix}\]</span> Vi har stadig ikke fået forklaret hvordan man finder den inverse matrix, men vi kan dog kontrollere, at det er den korrekte inverse matrix, ved at beregne <span class="math inline">\(\mathbf A^{-1} \cdot  \mathbf A\)</span>, som skal give enhedsmatricen <span class="math inline">\(\mathbf I\)</span>: <span class="math display">\[
+\mathbf A^{-1} \cdot  \mathbf A =
+              \begin{bmatrix} \frac 1 3 &amp; \frac 1 3 \\ \frac 1 3 &amp;  -\frac 23 \end{bmatrix}
+              \cdot \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}
+              = \begin{bmatrix}
+                  2\cdot \frac 13 + 1· \frac 13  &amp;  1\cdot \frac 13 +(-1)\cdot \frac 13 \\
+                  2 \cdot \frac 13 + 1\cdot (- \frac 23) &amp; 1 \cdot \frac 13 +(-1)\cdot (-\frac 23)
+                \end{bmatrix}
+                = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}
+\]</span> Det giver altså enhedsmatricen, og derfor kan vi konkludere at der rigtignok ér tale om en invers matrix til <span class="math inline">\(\mathbf A\)</span>.</p>
+<p>Vi kan nu endelig beregne løsningen: <span class="math display">\[
+\mathbf x = \mathbf A^{-1} \cdot \mathbf b =
+    \begin{bmatrix} \frac 1 3 &amp; \frac 1 3 \\ \frac 1 3 &amp;  -\frac 23 \end{bmatrix}
+        \cdot
+    \begin{bmatrix} 5 \\1 \end{bmatrix}
+    =
+      \begin{bmatrix}
+          \frac 13 \cdot 5 + \frac 13\cdot 1 \\ \frac 13 \cdot 5 -\frac 23\cdot 1
+      \end{bmatrix}
+      = \begin{bmatrix} 2 \\ 1 \end{bmatrix}
+\]</span></p>
+<p>Denne metode er selvfølgelig helt overkill, når der som her er tale om to ligninger med to ubekendte, som kunne være løst i hånden med substitionsmetoden. Men det illustrerer, hvordan metoden virker. Der hvor metoden kommer til sin ret er, når man skal løse mange ligninger med mange ubekendte. Moderne computere kan lynenede hurtigt løse flere tusinde ligninger med tilsvarende mange ubekendte med metoder der bygger på denne teknik.</p>
+</section>
+<section id="om-at-finde-den-inverse-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="om-at-finde-den-inverse-matrix">Om at finde den inverse matrix</h3>
+<p>For det første er det som nævnt ikke alle kvadratiske matricer, som har en invers matrix. Betingelsen for, at der findes en invers matrix er, at det tilsvarende ligningssystem har en løsning. Hvis der findes en løsning, er der en</p>
+<p>her skal stå noget om 2x2 matricer 3x3 og så en henvisning til et appendiks med en generel metode.</p>
+</section>
+</section>
+<section id="matricer-som-lineære-afbildninger" class="level2">
+<h2 class="anchored" data-anchor-id="matricer-som-lineære-afbildninger">Matricer som lineære afbildninger</h2>
+<p>Skalering og rotation i planen.</p>
+</section>
+<section id="komplekse-tal-og-matricer" class="level2">
+<h2 class="anchored" data-anchor-id="komplekse-tal-og-matricer">Komplekse tal og matricer</h2>
+<p><span class="math display">\[
+i \to \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}
+\]</span></p>
+<p><span class="math display">\[
+z = a + ib \to \begin{bmatrix} a &amp; -b \\ b &amp; a \end{bmatrix}
+\]</span> Disse matricer kommuterer, og lever op til regnereglerne for komplekse tal.</p>
+<p>Multiplikation på polar form kan repræsenteres som en skaleringsmatrix gange en rotationsmatrix.</p>
+
+
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Lånt fra Stephen Wolfram – bør erstattes af et dansk<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../matricer_og_sandsynlighed";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
